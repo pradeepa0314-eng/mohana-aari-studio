@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Aari Work Studio</title>
+  <title>Mohana Aari Work | Premium Handmade Aari Embroidery</title>
+  <meta name="description" content="Mohana Aari Work — handcrafted bridal blouse embroidery, custom Aari designs and beautiful handmade work. Book your design online.">
   <link rel="stylesheet" href="style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
- <body>
+</head>
+<body>
 
 <!-- Navbar -->
  <header>
@@ -21,9 +23,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="admin.html">Admin</a></li>
       </ul>
-    </div>
-
 </nav>
 </header>
 
@@ -215,6 +217,29 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 </section>
 
 
+
+<!-- CUSTOMER BOOKING -->
+<section id="booking" class="booking-section">
+  <div class="section-heading">
+    <span class="section-kicker">LET'S CREATE SOMETHING BEAUTIFUL</span>
+    <h2>Book Your Aari Work</h2>
+    <p>Share your requirements and reference design. We will contact you to confirm the order.</p>
+  </div>
+  <form id="bookingForm" class="booking-form">
+    <div class="form-grid">
+      <label>Customer name *<input name="customerName" required maxlength="80" placeholder="Your full name"></label>
+      <label>Mobile / WhatsApp number *<input name="phone" required inputmode="tel" maxlength="15" placeholder="10-digit mobile number"></label>
+      <label>Work type *<select name="workType" required><option value="">Select work</option><option>Aari blouse</option><option>Bridal blouse</option><option>Simple Aari work</option><option>Heavy work</option><option>Saree work</option><option>Other custom work</option></select></label>
+      <label>Required delivery date<input name="deliveryDate" type="date"></label>
+      <label class="full-field">Design / colour preference<textarea name="requirements" rows="3" maxlength="1000" placeholder="Tell us about your design, blouse colour, work placement, etc."></textarea></label>
+      <label class="full-field">Upload reference photo (optional)<input name="referencePhoto" type="file" accept="image/*"><small>Image only, maximum 5 MB.</small></label>
+    </div>
+    <button class="booking-submit" type="submit">Submit Booking <i class="fa-solid fa-arrow-right"></i></button>
+    <p id="bookingMessage" class="form-message" role="status"></p>
+    <p class="privacy-note">Your booking details are used only to contact you about this order.</p>
+  </form>
+</section>
+
 <!-- Contact Section -->
 <section id="contact" class="contact">
   <h2>Contact Us</h2>
@@ -373,5 +398,6 @@ images.forEach((image) => {
 
 });
 </script>
+<script type="module" src="booking.js"></script>
 </body>
 </html>

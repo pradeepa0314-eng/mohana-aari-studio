@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'YOUR_ADMIN_EMAIL@example.com';
+    }
+    match /booking-photos/{bookingId}/{fileName} {
+      // Public booking form can upload an image only; downloads require admin access.
+      allow create: if request.resource != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+  }
+}

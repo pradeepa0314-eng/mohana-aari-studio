@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'YOUR_ADMIN_EMAIL@example.com';
+    }
+    match /bookings/{bookingId} {
+      // Customers can submit a booking but cannot read or edit booking records.
+      allow create: if request.resource.data.keys().hasAll([
+          'customerName','phone','workType','deliveryDate','requirements','status',
+          'totalAmount','advanceAmount','balanceAmount','referencePhotoUrl','createdAt'
+        ])
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() > 0
+        && request.resource.data.customerName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 15
+        && request.resource.data.workType is string
+        && request.resource.data.requirements is string
+        && request.resource.data.requirements.size() <= 1000
+        && request.resource.data.status == 'New'
+        && request.resource.data.totalAmount == 0
+        && request.resource.data.advanceAmount == 0
+        && request.resource.data.balanceAmount == 0
+        && request.resource.data.referencePhotoUrl == ''
+        && request.resource.data.createdAt == request.time;
+      allow get, list, update, delete: if isAdmin();
+      match /private/{document} {
+        allow create: if document == 'photo'
+          && request.resource.data.keys().hasOnly(['photoPath','createdAt'])
+          && request.resource.data.photoPath is string
+          && request.resource.data.photoPath.matches('booking-photos/' + bookingId + '/.*')
+          && request.resource.data.createdAt == request.time;
+        allow get, list, update, delete: if isAdmin();
+      }
+    }
+  }
+}

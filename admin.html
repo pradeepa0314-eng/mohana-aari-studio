@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b1835"><title>Admin Dashboard | Mohana Aari Work</title>
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MOHANA <b>AARI WORK</b><small>ORDER MANAGEMENT</small></span></a><a href="index.html" class="site-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a></header>
+  <main class="admin-wrap">
+    <section id="loginPanel" class="login-card">
+      <div class="login-icon"><i class="fa-solid fa-lock"></i></div><p class="eyebrow">PRIVATE ACCESS</p><h1>Admin Login</h1><p class="muted">Sign in to manage customer bookings and payments.</p>
+      <form id="loginForm"><label>Email address<input type="email" name="email" autocomplete="username" required placeholder="Admin email"></label><label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button><p id="loginMessage" class="notice" role="status"></p></form>
+      <p class="login-foot">Admin accounts are created securely in Firebase Authentication. Public sign-up is disabled.</p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome-row"><div><p class="eyebrow">MOHANA AARI WORK</p><h1>Booking Dashboard</h1><p class="muted">Manage orders, delivery dates and customer payments.</p></div><button id="logoutBtn" class="outline-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total bookings</span><strong id="totalCount">0</strong><i class="fa-solid fa-clipboard-list"></i></article>
+        <article class="stat-card"><span>New / pending</span><strong id="pendingCount">0</strong><i class="fa-regular fa-clock"></i></article>
+        <article class="stat-card"><span>In progress</span><strong id="workingCount">0</strong><i class="fa-solid fa-needle"></i></article>
+        <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong><i class="fa-solid fa-circle-check"></i></article>
+        <article class="stat-card"><span>Balance to collect</span><strong id="balanceTotal">₹0</strong><i class="fa-solid fa-indian-rupee-sign"></i></article>
+      </div>
+      <div class="orders-panel">
+        <div class="orders-heading"><div><p class="eyebrow">CUSTOMER ORDERS</p><h2>All Bookings</h2></div><button id="refreshBtn" class="outline-btn"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+        <div class="filters"><input id="searchInput" type="search" placeholder="Search name, phone or booking ID..."><select id="statusFilter"><option value="All">All statuses</option><option>New</option><option>Accepted</option><option>Working</option><option>Ready</option><option>Completed</option><option>Cancelled</option></select></div>
+        <p id="dashboardMessage" class="notice" role="status"></p>
+        <div id="bookingList" class="booking-list"><div class="empty-state">Loading bookings...</div></div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Mohana Aari Work · Admin portal</footer>
+  <script type="module" src="admin.js"></script>
+</body></html>
