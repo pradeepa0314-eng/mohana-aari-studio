@@ -227,11 +227,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       <i class="fa-brands fa-instagram"></i>
     </a>
 
-    <a href="#" 
+    <a href="#">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <a href="#" ">
+    <a href="#">
       <i class="fa-brands fa-telegram"></i>
     </a>
 
@@ -242,6 +242,29 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     <a href="#" >
       <i class="fa-brands fa-youtube"></i>
     </a>
+    <!-- FLOATING WHATSAPP -->
+
+<a
+href="https://wa.me/918248465645"
+target="_blank"
+class="whatsapp-float"
+>
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- BACK TO TOP -->
+
+<a
+href="#home"
+class="back-to-top"
+>
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</a>
 
   </div>
 </section>
@@ -251,5 +274,104 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   <p>© 2026 Aari Studio | All Rights Reserved</p>
 </footer>
 
+<script src="script.js"></script>
+<script>
+/* =========================
+   SCROLL REVEAL ANIMATION
+========================= */
+
+const revealElements = document.querySelectorAll(
+  ".feature-box, .contact"
+);
+
+const observer = new IntersectionObserver(
+  (entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("active");
+
+      }
+
+    });
+
+  },
+
+  {
+    threshold: 0.15
+  }
+);
+
+revealElements.forEach((element) => {
+
+  element.classList.add("reveal");
+
+  observer.observe(element);
+
+});
+
+
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
+
+const topButton =
+document.querySelector(".back-to-top");
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 500) {
+
+    topButton.classList.add("show");
+
+  }
+
+  else {
+
+    topButton.classList.remove("show");
+
+  }
+
+});
+
+
+/* =========================
+   IMAGE LIGHTBOX
+========================= */
+
+const images =
+document.querySelectorAll(".feature-box img");
+
+images.forEach((image) => {
+
+  image.addEventListener("click", () => {
+
+    const lightbox =
+    document.createElement("div");
+
+    lightbox.classList.add("lightbox");
+
+    lightbox.innerHTML = `
+      <img src="${image.src}">
+      <span>×</span>
+    `;
+
+    document.body.appendChild(lightbox);
+
+    lightbox.addEventListener(
+      "click",
+      () => {
+
+        lightbox.remove();
+
+      }
+    );
+
+  });
+
+});
+</script>
 </body>
 </html>
